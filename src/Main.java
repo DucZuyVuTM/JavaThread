@@ -5,9 +5,10 @@ public class Main {
     public static void main(String[] args) {
         Thread pingThread = new Thread(() -> {
             synchronized (lock) {
-                while (true) {
+                for (int i = 0; i < 5; i++) {
                     while (!isPingTurn) {
                         try {
+                            System.out.print("Ping lock wait ");
                             lock.wait();
                         } catch (InterruptedException e) {
                             Thread.currentThread().interrupt();
@@ -18,6 +19,7 @@ public class Main {
                     isPingTurn = false;
                     lock.notify();
                     try {
+                        System.out.print("Ping thread sleep ");
                         Thread.sleep(1000);
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
@@ -29,9 +31,10 @@ public class Main {
 
         Thread pongThread = new Thread(() -> {
             synchronized (lock) {
-                while (true) {
+                for (int i = 0; i < 5; i++) {
                     while (isPingTurn) {
                         try {
+                            System.out.print("Pong lock wait ");
                             lock.wait();
                         } catch (InterruptedException e) {
                             Thread.currentThread().interrupt();
@@ -42,6 +45,7 @@ public class Main {
                     isPingTurn = true;
                     lock.notify();
                     try {
+                        System.out.print("Pong thread sleep ");
                         Thread.sleep(1000);
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
